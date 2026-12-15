@@ -17,13 +17,18 @@ interface Heading {
 interface Props {
   title: string;
   headings: Heading[];
+  /**
+   * 「首页」按钮的落点。默认 `/`（个人主页）；单篇笔记传 `/blog/`。
+   * 用属性而不是写死，是为了让同一组件在文章页与栏目首页都能给出正确返回位置。
+   */
+  homeHref?: string;
   /** 较新的一篇（发布日期更晚），可为空 */
   newer?: Post | null;
   /** 较旧的一篇，可为空 */
   older?: Post | null;
 }
 
-const { title, headings, newer = null, older = null } = Astro.props;
+const { title, headings, homeHref = '/', newer = null, older = null } = Astro.props;
 
 /** 标题超过这个字数就截断，末尾用省略号收尾 */
 const TITLE_LIMIT = 20;
@@ -80,7 +85,7 @@ const hasToc = tocItems.length > 0;
   }
 
   <div class="article-sidebar__actions">
-    <a class="article-sidebar__btn" href="/">
+    <a class="article-sidebar__btn" href={homeHref}>
       <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M2.5 7 8 2.5 13.5 7M4.2 6.4V13h7.6V6.4" />
       </svg>

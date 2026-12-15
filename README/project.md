@@ -81,7 +81,7 @@ npm run test:md  # Markdown 插件测试
 | `/` | 首页：个人简介 → 站点导航 → 最近文章 |
 | `/me/` | 名片页（简介、主要平台、关注领域、项目与经历） |
 | `/morelinks/` | 链接库（分类展示） |
-| `/blog/` | 笔记列表：按年份分组，支持搜索、标签筛选与分页 |
+| `/blog/` | 笔记列表：按年份分组，支持搜索、标签筛选与分页（默认每页 10 条，可用 `data-page-size` 覆盖） |
 | `/blog/{slug}/` | 单篇文章，`slug` 即 Markdown 文件名 |
 | `/rss.xml`、`/robots.txt`、`/sitemap-index.xml` | 自动生成 |
 | 其他任意地址 | `404.html` |
@@ -122,7 +122,7 @@ source: original
 
 - `draft: true` 的文章不生成页面、不进首页、不进 RSS 与 sitemap。
 - `source` 取 `original`（默认）或 `ai`；`ai` 的文章在列表与文章页都会挂「AI 整理」标记，默认列表不展示，需要打开「含 AI 整理」滑块。
-- `tags` 只能取 `src/config/tags.json` 里的值。
+- `tags` 只能取 `src/config/tags.json` 里的值（七类：翻译访谈 / 视觉小说 / 美少女游戏 / 游戏 / 画集 / 声优 / 其它）。成人向 / AVG / Galgame 用 `美少女游戏`，一般游戏用 `游戏`。
 
 正文支持哪些语法、每种怎么写、渲染出来什么样，**全部写在仓库自带的示例笔记里**：`src/content/blog/example.md`，部署后就是 `/blog/example/`。那篇是语法总览，写完新文章可以直接对着它核对。
 
